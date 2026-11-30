@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="610" height="264" viewBox="0 0 610 264" role="img" aria-labelledby="title desc">
+  <title id="title">Circular scenario</title>
+  <desc id="desc">A dotted red circular route, shown in perspective, passes over rubber on its upper half and a slippery plate on its lower half.</desc>
+  <rect width="610" height="264" fill="white"/>
+  <rect x="35" y="30" width="350" height="202" rx="4" fill="#30343a"/>
+  <path d="M50 80H370M50 130H370M50 180H370M105 42V220M175 42V220M245 42V220M315 42V220" stroke="#40454c" stroke-width="1"/>
+  <rect x="62" y="131" width="296" height="81" rx="2" fill="#f4f5f6" stroke="#cbd0d6" stroke-width="1.5"/>
+  <ellipse cx="210" cy="131" rx="137" ry="69" fill="none" stroke="#ef4444" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 10"/>
+  <path d="M349 66L411 57" fill="none" stroke="#64748b" stroke-width="1.5"/>
+  <circle cx="349" cy="66" r="3" fill="#64748b"/>
+  <path d="M336 183L411 173" fill="none" stroke="#64748b" stroke-width="1.5"/>
+  <circle cx="336" cy="183" r="3" fill="#64748b"/>
+  <g font-family="Inter, Arial, sans-serif" font-size="21" fill="#334155">
+    <text x="425" y="64">Rubber</text>
+    <text x="425" y="180">Slippery</text>
+  </g>
+</svg>

@@ -3,474 +3,724 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  
+
   <!-- Primary Meta Tags -->
-  <!-- TODO: Replace with your paper title and author names -->
-  <meta name="title" content="PAPER_TITLE - AUTHOR_NAMES">
-  <!-- TODO: Write a compelling 150-160 character description of your research -->
-  <meta name="description" content="BRIEF_DESCRIPTION_OF_YOUR_RESEARCH_CONTRIBUTION_AND_FINDINGS">
-  <!-- TODO: Add 5-10 relevant keywords for your research area -->
-  <meta name="keywords" content="KEYWORD1, KEYWORD2, KEYWORD3, machine learning, computer vision, AI">
-  <!-- TODO: List all authors -->
-  <meta name="author" content="FIRST_AUTHOR_NAME, SECOND_AUTHOR_NAME">
+  <meta name="title" content="GAIT: Legged Robot Proprioceptive State Estimation with Attention over Inertial-Leg Tokens">
+  <meta name="description" content="GAIT tokenizes inertial and leg-wise proprioceptive measurements and uses attention to reweight them by contact condition, improving legged robot state estimation on unseen gaits and terrains.">
+  <meta name="keywords" content="state estimation, legged robots, proprioception, attention, transformer, tokenization, invariant extended Kalman filter, Unitree Go1, contact estimation, robotics">
+  <meta name="author" content="Young-Rang Seo, Hajun Kim, Sangmin Kim, Dongyun Kang, Hae-Won Park">
   <meta name="robots" content="index, follow">
   <meta name="language" content="English">
-  
+
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="article">
-  <!-- TODO: Replace with your institution or lab name -->
-  <meta property="og:site_name" content="INSTITUTION_OR_LAB_NAME">
-  <!-- TODO: Same as paper title above -->
-  <meta property="og:title" content="PAPER_TITLE">
-  <!-- TODO: Same as description above -->
-  <meta property="og:description" content="BRIEF_DESCRIPTION_OF_YOUR_RESEARCH_CONTRIBUTION_AND_FINDINGS">
-  <!-- TODO: Replace with your actual website URL -->
-  <meta property="og:url" content="https://YOUR_DOMAIN.com/YOUR_PROJECT_PAGE">
-  <!-- TODO: Create a 1200x630px preview image and update path -->
-  <meta property="og:image" content="https://YOUR_DOMAIN.com/static/images/social_preview.png">
+  <meta property="og:site_name" content="KAIST">
+  <meta property="og:title" content="GAIT: Legged Robot Proprioceptive State Estimation with Attention over Inertial-Leg Tokens">
+  <meta property="og:description" content="GAIT tokenizes inertial and leg-wise proprioceptive measurements and uses attention to reweight them by contact condition, improving legged robot state estimation on unseen gaits and terrains.">
+  <meta property="og:url" content="https://syr0024.github.io/gait/">
+  <meta property="og:image" content="https://syr0024.github.io/gait/static/images/social_preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="PAPER_TITLE - Research Preview">
-  <meta property="article:published_time" content="2024-01-01T00:00:00.000Z">
-  <meta property="article:author" content="FIRST_AUTHOR_NAME">
+  <meta property="og:image:alt" content="GAIT - Overview of the proposed state estimation framework">
+  <meta property="article:published_time" content="2026-06-12T00:00:00.000Z">
+  <meta property="article:author" content="Young-Rang Seo">
   <meta property="article:section" content="Research">
-  <meta property="article:tag" content="KEYWORD1">
-  <meta property="article:tag" content="KEYWORD2">
+  <meta property="article:tag" content="state estimation">
+  <meta property="article:tag" content="legged robots">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
-  <!-- TODO: Replace with your lab/institution Twitter handle -->
-  <meta name="twitter:site" content="@YOUR_TWITTER_HANDLE">
-  <!-- TODO: Replace with first author's Twitter handle -->
-  <meta name="twitter:creator" content="@AUTHOR_TWITTER_HANDLE">
-  <!-- TODO: Same as paper title above -->
-  <meta name="twitter:title" content="PAPER_TITLE">
-  <!-- TODO: Same as description above -->
-  <meta name="twitter:description" content="BRIEF_DESCRIPTION_OF_YOUR_RESEARCH_CONTRIBUTION_AND_FINDINGS">
-  <!-- TODO: Same as social preview image above -->
-  <meta name="twitter:image" content="https://YOUR_DOMAIN.com/static/images/social_preview.png">
-  <meta name="twitter:image:alt" content="PAPER_TITLE - Research Preview">
+  <meta name="twitter:title" content="GAIT: Legged Robot Proprioceptive State Estimation with Attention over Inertial-Leg Tokens">
+  <meta name="twitter:description" content="GAIT tokenizes inertial and leg-wise proprioceptive measurements and uses attention to reweight them by contact condition, improving legged robot state estimation on unseen gaits and terrains.">
+  <meta name="twitter:image" content="https://syr0024.github.io/gait/static/images/social_preview.png">
+  <meta name="twitter:image:alt" content="GAIT - Overview of the proposed state estimation framework">
+  <!-- TODO (optional): add lab / author Twitter handles
+  <meta name="twitter:site" content="@YOUR_LAB_HANDLE">
+  <meta name="twitter:creator" content="@YOUR_HANDLE">
+  -->
 
-  <!-- Academic/Research Specific -->
-  <meta name="citation_title" content="PAPER_TITLE">
-  <meta name="citation_author" content="FIRST_AUTHOR_LAST, FIRST_AUTHOR_FIRST">
-  <meta name="citation_author" content="SECOND_AUTHOR_LAST, SECOND_AUTHOR_FIRST">
-  <meta name="citation_publication_date" content="2024">
-  <meta name="citation_conference_title" content="CONFERENCE_NAME">
-  <meta name="citation_pdf_url" content="https://YOUR_DOMAIN.com/static/pdfs/paper.pdf">
-  
+  <!-- Academic / Google Scholar -->
+  <meta name="citation_title" content="GAIT: Legged Robot Proprioceptive State Estimation with Attention over Inertial-Leg Tokens">
+  <meta name="citation_author" content="Seo, Young-Rang">
+  <meta name="citation_author" content="Kim, Hajun">
+  <meta name="citation_author" content="Kim, Sangmin">
+  <meta name="citation_author" content="Kang, Dongyun">
+  <meta name="citation_author" content="Park, Hae-Won">
+  <meta name="citation_publication_date" content="2026/06/12">
+  <meta name="citation_technical_report_institution" content="Korea Advanced Institute of Science and Technology (KAIST)">
+  <meta name="citation_arxiv_id" content="2606.14160">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2606.14160">
+  <meta name="citation_abstract_html_url" content="https://arxiv.org/abs/2606.14160">
+
   <!-- Additional SEO -->
   <meta name="theme-color" content="#2563eb">
   <meta name="msapplication-TileColor" content="#2563eb">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  
+
   <!-- Preconnect for performance -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://ajax.googleapis.com">
-  <link rel="preconnect" href="https://documentcloud.adobe.com">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
 
+  <title>GAIT: Legged Robot Proprioceptive State Estimation with Attention over Inertial-Leg Tokens</title>
 
-  <!-- TODO: Replace with your paper title and authors -->
-  <title>PAPER_TITLE - AUTHOR_NAMES | Academic Research</title>
-  
   <!-- Favicon and App Icons -->
   <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
-  <link rel="apple-touch-icon" href="static/images/favicon.ico">
-  
-  <!-- Critical CSS - Load synchronously -->
+  <link rel="apple-touch-icon" href="static/images/apple-touch-icon.png">
+
+  <!-- Critical CSS -->
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/index.css">
-  
-  <!-- Non-critical CSS - Load asynchronously -->
-  <link rel="preload" href="static/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="static/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+
+  <!-- Non-critical CSS -->
   <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  
-  <!-- Fallback for browsers that don't support preload -->
   <noscript>
-    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
-    <link rel="stylesheet" href="static/css/bulma-slider.min.css">
     <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   </noscript>
-  
-  <!-- Fonts - Optimized loading -->
+
+  <!-- Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- Defer non-critical JavaScript -->
-  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script defer src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
+
+  <!-- Deferred JavaScript -->
   <script defer src="static/js/fontawesome.all.min.js"></script>
-  <script defer src="static/js/bulma-carousel.min.js"></script>
-  <script defer src="static/js/bulma-slider.min.js"></script>
   <script defer src="static/js/index.js"></script>
-  
-  <!-- Structured Data for Academic Papers -->
+
+  <!-- Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "ScholarlyArticle",
-    "headline": "PAPER_TITLE",
-    "description": "BRIEF_DESCRIPTION_OF_YOUR_RESEARCH_CONTRIBUTION_AND_FINDINGS",
+    "headline": "GAIT: Legged Robot Proprioceptive State Estimation with Attention over Inertial-Leg Tokens",
+    "description": "GAIT tokenizes inertial and leg-wise proprioceptive measurements and uses attention to reweight them by contact condition, improving legged robot state estimation on unseen gaits and terrains.",
     "author": [
-      {
-        "@type": "Person",
-        "name": "FIRST_AUTHOR_NAME",
-        "affiliation": {
-          "@type": "Organization",
-          "name": "INSTITUTION_NAME"
-        }
-      },
-      {
-        "@type": "Person",
-        "name": "SECOND_AUTHOR_NAME",
-        "affiliation": {
-          "@type": "Organization",
-          "name": "INSTITUTION_NAME"
-        }
-      }
+      { "@type": "Person", "name": "Young-Rang Seo", "sameAs": "https://scholar.google.com/citations?user=1xQOQS4AAAAJ", "affiliation": { "@type": "Organization", "name": "Korea Advanced Institute of Science and Technology (KAIST)" } },
+      { "@type": "Person", "name": "Hajun Kim", "sameAs": "https://scholar.google.com/citations?user=FKqrQUwAAAAJ", "affiliation": { "@type": "Organization", "name": "Korea Advanced Institute of Science and Technology (KAIST)" } },
+      { "@type": "Person", "name": "Sangmin Kim", "sameAs": "https://scholar.google.com/citations?user=_KZ1ZoAAAAAJ", "affiliation": { "@type": "Organization", "name": "Korea Advanced Institute of Science and Technology (KAIST)" } },
+      { "@type": "Person", "name": "Dongyun Kang", "sameAs": "https://scholar.google.com/citations?user=1Do3jVUAAAAJ", "affiliation": { "@type": "Organization", "name": "Korea Advanced Institute of Science and Technology (KAIST)" } },
+      { "@type": "Person", "name": "Hae-Won Park", "sameAs": "https://scholar.google.com/citations?user=q7v_ewQAAAAJ", "affiliation": { "@type": "Organization", "name": "Korea Advanced Institute of Science and Technology (KAIST)" } }
     ],
-    "datePublished": "2024-01-01",
-    "publisher": {
-      "@type": "Organization",
-      "name": "CONFERENCE_OR_JOURNAL_NAME"
-    },
-    "url": "https://YOUR_DOMAIN.com/YOUR_PROJECT_PAGE",
-    "image": "https://YOUR_DOMAIN.com/static/images/social_preview.png",
-    "keywords": ["KEYWORD1", "KEYWORD2", "KEYWORD3", "machine learning", "computer vision"],
-    "abstract": "FULL_ABSTRACT_TEXT_HERE",
-    "citation": "BIBTEX_CITATION_HERE",
+    "datePublished": "2026-06-12",
+    "publisher": { "@type": "Organization", "name": "arXiv" },
+    "url": "https://syr0024.github.io/gait/",
+    "image": "https://syr0024.github.io/gait/static/images/social_preview.png",
+    "keywords": ["state estimation", "legged robots", "proprioception", "attention", "tokenization", "invariant extended Kalman filter"],
     "isAccessibleForFree": true,
-    "license": "https://creativecommons.org/licenses/by/4.0/",
-    "mainEntity": {
-      "@type": "WebPage",
-      "@id": "https://YOUR_DOMAIN.com/YOUR_PROJECT_PAGE"
-    },
-    "about": [
-      {
-        "@type": "Thing",
-        "name": "RESEARCH_AREA_1"
-      },
-      {
-        "@type": "Thing", 
-        "name": "RESEARCH_AREA_2"
-      }
-    ]
-  }
-  </script>
-  
-  <!-- Website/Organization Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "INSTITUTION_OR_LAB_NAME",
-    "url": "https://YOUR_INSTITUTION_WEBSITE.com",
-    "logo": "https://YOUR_DOMAIN.com/static/images/favicon.ico",
-    "sameAs": [
-      "https://twitter.com/YOUR_TWITTER_HANDLE",
-      "https://github.com/YOUR_GITHUB_USERNAME"
-    ]
+    "sameAs": "https://arxiv.org/abs/2606.14160"
   }
   </script>
 </head>
 <body>
-
 
   <!-- Scroll to Top Button -->
   <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
     <i class="fas fa-chevron-up"></i>
   </button>
 
-  <!-- More Works Dropdown -->
-  <div class="more-works-container">
-    <button class="more-works-btn" onclick="toggleMoreWorks()" title="View More Works from Our Lab">
-      <i class="fas fa-flask"></i>
-      More Works
-      <i class="fas fa-chevron-down dropdown-arrow"></i>
-    </button>
-    <div class="more-works-dropdown" id="moreWorksDropdown">
-      <div class="dropdown-header">
-        <h4>More Works from Our Lab</h4>
-        <button class="close-btn" onclick="toggleMoreWorks()">
-          <i class="fas fa-times"></i>
-        </button>
-      </div>
-      <div class="works-list">
-        <!-- TODO: Replace with your lab's related works -->
-        <a href="https://arxiv.org/abs/PAPER_ID_1" class="work-item" target="_blank">
-          <div class="work-info">
-            <!-- TODO: Replace with actual paper title -->
-            <h5>Paper Title 1</h5>
-            <!-- TODO: Replace with brief description -->
-            <p>Brief description of the work and its main contribution.</p>
-            <!-- TODO: Replace with venue and year -->
-            <span class="work-venue">Conference/Journal 2024</span>
-          </div>
-          <i class="fas fa-external-link-alt"></i>
-        </a>
-        <!-- TODO: Add more related works or remove extra items -->
-        <a href="https://arxiv.org/abs/PAPER_ID_2" class="work-item" target="_blank">
-          <div class="work-info">
-            <h5>Paper Title 2</h5>
-            <p>Brief description of the work and its main contribution.</p>
-            <span class="work-venue">Conference/Journal 2023</span>
-          </div>
-          <i class="fas fa-external-link-alt"></i>
-        </a>
-        <a href="https://arxiv.org/abs/PAPER_ID_3" class="work-item" target="_blank">
-          <div class="work-info">
-            <h5>Paper Title 3</h5>
-            <p>Brief description of the work and its main contribution.</p>
-            <span class="work-venue">Conference/Journal 2023</span>
-          </div>
-          <i class="fas fa-external-link-alt"></i>
-        </a>
-      </div>
-    </div>
-  </div>
-
   <main id="main-content">
-  <section class="hero">
+  <section class="hero gait-cover">
     <div class="hero-body">
       <div class="container is-max-desktop">
         <div class="columns is-centered">
           <div class="column has-text-centered">
-            <!-- TODO: Replace with your paper title -->
-            <h1 class="title is-1 publication-title">Academic Project Page</h1>
+            <h1 class="title is-1 publication-title" aria-label="GAIT: Legged Robot Proprioceptive State Estimation with Attention over Inertial–Leg Tokens">
+              <span class="publication-acronym">GAIT</span>
+              <span class="publication-subtitle">Le<strong>G</strong>ged Robot Proprioceptive State Estimation with <strong>A</strong>ttention over<br class="title-break">
+                <strong>I</strong>nertial&ndash;Leg <strong>T</strong>okens</span>
+            </h1>
+
             <div class="is-size-5 publication-authors">
-              <!-- TODO: Replace with your paper authors and their personal links -->
               <span class="author-block">
-                <a href="FIRST AUTHOR PERSONAL LINK" target="_blank">First Author</a><sup>*</sup>,</span>
-                <span class="author-block">
-                  <a href="SECOND AUTHOR PERSONAL LINK" target="_blank">Second Author</a><sup>*</sup>,</span>
-                  <span class="author-block">
-                    <a href="THIRD AUTHOR PERSONAL LINK" target="_blank">Third Author</a>
-                  </span>
-                  </div>
+                <a href="https://scholar.google.com/citations?user=1xQOQS4AAAAJ" target="_blank" rel="noopener">Young-Rang Seo</a>,</span>
+              <span class="author-block">
+                <a href="https://scholar.google.com/citations?user=FKqrQUwAAAAJ" target="_blank" rel="noopener">Hajun Kim</a>,</span>
+              <span class="author-block">
+                <a href="https://scholar.google.com/citations?user=_KZ1ZoAAAAAJ" target="_blank" rel="noopener">Sangmin Kim</a>,</span>
+              <span class="author-block">
+                <a href="https://scholar.google.com/citations?user=1Do3jVUAAAAJ" target="_blank" rel="noopener">Dongyun Kang</a>,</span>
+              <span class="author-block">
+                <a href="https://scholar.google.com/citations?user=q7v_ewQAAAAJ" target="_blank" rel="noopener">Hae-Won Park</a></span>
+            </div>
 
-                  <div class="is-size-5 publication-authors">
-                    <!-- TODO: Replace with your institution and conference/journal info -->
-                    <span class="author-block">Institution Name<br>Conference name and year</span>
-                    <!-- TODO: Remove this line if no equal contribution -->
-                    <span class="eql-cntrb"><small><br><sup>*</sup>Indicates Equal Contribution</small></span>
-                  </div>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">Korea Advanced Institute of Science and Technology (KAIST)<br>Accepted to IEEE Robotics and Automation Letters</span>
+            </div>
 
-                  <div class="column has-text-centered">
-                    <div class="publication-links">
-                         <!-- TODO: Update with your arXiv paper ID -->
-                      <span class="link-block">
-                        <a href="https://arxiv.org/pdf/<ARXIV PAPER ID>.pdf" target="_blank"
-                        class="external-link button is-normal is-rounded is-dark">
-                        <span class="icon">
-                          <i class="fas fa-file-pdf"></i>
-                        </span>
-                        <span>Paper</span>
-                      </a>
-                    </span>
+            <div class="cover-logos" aria-label="KAIST, department, and DRCD Lab">
+              <img class="cover-logo-kaist" src="static/images/branding/kaist.png" alt="KAIST">
+              <img class="cover-logo-department" src="static/images/branding/department.png" alt="KAIST department logo">
+              <img class="cover-logo-drcd" src="static/images/branding/drcd.png" alt="Dynamic Robot Control and Design Lab">
+            </div>
 
-                    <!-- TODO: Add your supplementary material PDF or remove this section -->
-                    <span class="link-block">
-                      <a href="static/pdfs/supplementary_material.pdf" target="_blank"
-                      class="external-link button is-normal is-rounded is-dark">
-                      <span class="icon">
-                        <i class="fas fa-file-pdf"></i>
-                      </span>
-                      <span>Supplementary</span>
-                    </a>
-                  </span>
-
-                  <!-- TODO: Replace with your GitHub repository URL -->
-                  <span class="link-block">
-                    <a href="https://github.com/YOUR REPO HERE" target="_blank"
-                    class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                      <i class="fab fa-github"></i>
-                    </span>
-                    <span>Code</span>
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <span class="link-block">
+                  <a href="https://arxiv.org/pdf/2606.14160" target="_blank" rel="noopener"
+                     class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                    <span>Paper</span>
                   </a>
                 </span>
 
-                <!-- TODO: Update with your arXiv paper ID -->
                 <span class="link-block">
-                  <a href="https://arxiv.org/abs/<ARXIV PAPER ID>" target="_blank"
-                  class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                    <i class="ai ai-arxiv"></i>
+                  <!-- Add the supplementary video's YouTube URL when available. -->
+                  <span class="external-link button is-normal is-rounded is-dark is-disabled" aria-disabled="true">
+                    <span class="icon"><i class="fab fa-youtube"></i></span>
+                    <span>YouTube (Coming Soon)</span>
                   </span>
-                  <span>arXiv</span>
-                </a>
-              </span>
+                </span>
+
+                <!-- TODO: replace with the real repository link once the code is released -->
+                <span class="link-block">
+                  <span class="external-link button is-normal is-rounded is-dark is-disabled" aria-disabled="true">
+                    <span class="icon"><i class="fab fa-github"></i></span>
+                    <span>Code (Coming Soon)</span>
+                  </span>
+                </span>
+
+                <span class="link-block">
+                  <a href="#BibTeX" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-quote-left"></i></span>
+                    <span>BibTeX</span>
+                  </a>
+                </span>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-
-<!-- Teaser video-->
-<section class="hero teaser">
-  <div class="container is-max-desktop">
-    <div class="hero-body">
-      <!-- TODO: Replace with your teaser video -->
-      <video poster="" id="tree" autoplay controls muted loop height="100%" preload="metadata">
-        <!-- TODO: Add your video file path here -->
-        <source src="static/videos/banner_video.mp4" type="video/mp4">
-      </video>
-      <!-- TODO: Replace with your video description -->
-      <h2 class="subtitle has-text-centered">
-        Aliquam vitae elit ullamcorper tellus egestas pellentesque. Ut lacus tellus, maximus vel lectus at, placerat pretium mi. Maecenas dignissim tincidunt vestibulum. Sed consequat hendrerit nisl ut maximus. 
-      </h2>
-    </div>
-  </div>
-</section>
-<!-- End teaser video -->
-
-<!-- Paper abstract -->
-<section class="section hero is-light">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Abstract</h2>
-        <div class="content has-text-justified">
-          <!-- TODO: Replace with your paper abstract -->
-          <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin ullamcorper tellus sed ante aliquam tempus. Etiam porttitor urna feugiat nibh elementum, et tempor dolor mattis. Donec accumsan enim augue, a vulputate nisi sodales sit amet. Proin bibendum ex eget mauris cursus euismod nec et nibh. Maecenas ac gravida ante, nec cursus dui. Vivamus purus nibh, placerat ac purus eget, sagittis vestibulum metus. Sed vestibulum bibendum lectus gravida commodo. Pellentesque auctor leo vitae sagittis suscipit.
-          </p>
+  <!-- Teaser video -->
+  <section class="hero teaser">
+    <div class="container is-max-desktop">
+      <div class="hero-body">
+        <div class="video-frame">
+          <video class="js-inview-video" poster="static/images/posters/teaser.jpg"
+                 muted loop playsinline preload="metadata"
+                 aria-label="Real-world camera view and simulation with attention weight visualization, next to the estimated body linear velocity">
+            <source src="static/videos/teaser.mp4?v=extended-188" type="video/mp4">
+          </video>
         </div>
+        <p class="figure-caption">Attention follows contacting feet in both the training gait (trot) and an unseen gait (bound). Right: estimated body-frame velocity against ground truth.</p>
       </div>
     </div>
-  </div>
-</section>
-<!-- End paper abstract -->
+  </section>
+  <!-- End teaser video -->
 
-
-<!-- Image carousel -->
-<section class="hero is-small">
-  <div class="hero-body">
-    <div class="container">
-      <div id="results-carousel" class="carousel results-carousel">
-       <div class="item">
-        <!-- TODO: Replace with your research result images -->
-        <img src="static/images/carousel1.jpg" alt="First research result visualization" loading="lazy"/>
-        <!-- TODO: Replace with description of this result -->
-        <h2 class="subtitle has-text-centered">
-          First image description.
-        </h2>
-      </div>
-      <div class="item">
-        <!-- Your image here -->
-        <img src="static/images/carousel2.jpg" alt="Second research result visualization" loading="lazy"/>
-        <h2 class="subtitle has-text-centered">
-          Second image description.
-        </h2>
-      </div>
-      <div class="item">
-        <!-- Your image here -->
-        <img src="static/images/carousel3.jpg" alt="Third research result visualization" loading="lazy"/>
-        <h2 class="subtitle has-text-centered">
-         Third image description.
-       </h2>
-     </div>
-     <div class="item">
-      <!-- Your image here -->
-      <img src="static/images/carousel4.jpg" alt="Fourth research result visualization" loading="lazy"/>
-      <h2 class="subtitle has-text-centered">
-        Fourth image description.
-      </h2>
-    </div>
-  </div>
-</div>
-</div>
-</section>
-<!-- End image carousel -->
-
-
-
-
-<!-- Youtube video -->
-<section class="hero is-small is-light">
-  <div class="hero-body">
-    <div class="container">
-      <!-- Paper video. -->
-      <h2 class="title is-3">Video Presentation</h2>
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          
-          <div class="publication-video">
-            <!-- TODO: Replace with your YouTube video ID -->
-            <iframe src="https://www.youtube.com/embed/JkaxUblCGz0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+  <!-- Highlights -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column is-full">
+          <div class="highlight-grid">
+            <div class="highlight-card">
+              <div class="highlight-value">Trot only</div>
+              <div class="highlight-label">trained in simulation, evaluated on bound, pace and pronk without fine-tuning</div>
+            </div>
+            <div class="highlight-card">
+              <div class="highlight-value">No contact estimator</div>
+              <div class="highlight-label">attention learns contact-dependent reliability on its own</div>
+            </div>
+            <div class="highlight-card">
+              <div class="highlight-value">0.70 ms</div>
+              <div class="highlight-label">average inference time per step on a desktop CPU (0.12 MFLOPs)</div>
+            </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
-<!-- End youtube video -->
+  </section>
+  <!-- End highlights -->
 
-
-<!-- Video carousel -->
-<section class="hero is-small">
-  <div class="hero-body">
-    <div class="container">
-      <h2 class="title is-3">Another Carousel</h2>
-      <div id="results-carousel" class="carousel results-carousel">
-        <div class="item item-video1">
-          <!-- TODO: Add poster image for better preview -->
-          <video poster="" id="video1" controls muted loop height="100%" preload="metadata">
-            <!-- Your video file here -->
-            <source src="static/videos/carousel1.mp4" type="video/mp4">
-          </video>
+  <!-- Abstract -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              In this paper, we propose a method that applies Inertial-Leg (IL) tokenization to an attention-based
+              network for proprioceptive state estimation in legged robots. The proposed architecture represents each inertial measurement and each leg as an individual token,
+              allowing an attention mechanism to learn the relative importance of each measurement. This design allows the network to reweight
+              each measurement according to the current contact condition, reflecting the fact that the reliability of
+              forward kinematic measurements depends on whether the corresponding foot is in contact. Unlike conventional
+              contact-aided estimators, however, the proposed method learns this behavior without relying on an explicit
+              contact estimator or on explicit measurement updates based on a stationary contact assumption. To validate
+              the proposed method, we conducted experiments on a Unitree Go1 robot, including debris terrain not modeled
+              in simulation and gait patterns not seen during training. Experimental results show that the proposed method
+              achieves better estimation performance than existing learning-based state estimators under unseen gait
+              patterns and also improves performance over contact-aided model-based methods.
+            </p>
+          </div>
         </div>
-        <div class="item item-video2">
-          <!-- TODO: Add poster image for better preview -->
-          <video poster="" id="video2" controls muted loop height="100%" preload="metadata">
-            <!-- Your video file here -->
-            <source src="static/videos/carousel2.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="item item-video3">
-          <!-- TODO: Add poster image for better preview -->
-          <video poster="" id="video3" controls muted loop height="100%" preload="metadata">
-            <!-- Your video file here -->
-            <source src="static/videos/carousel3.mp4" type="video/mp4">
-          </video>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- End video carousel -->
-
-
-
-
-
-
-<!-- Paper poster -->
-<section class="hero is-small is-light">
-  <div class="hero-body">
-    <div class="container">
-      <h2 class="title">Poster</h2>
-
-      <!-- TODO: Replace with your poster PDF -->
-      <iframe  src="static/pdfs/sample.pdf" width="100%" height="550">
-          </iframe>
-        
       </div>
     </div>
   </section>
-<!--End paper poster -->
+  <!-- End abstract -->
+
+  <!-- Method -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Method</h2>
+      <div class="columns is-centered">
+        <div class="column is-full">
+          <img src="static/images/framework.png"
+               alt="Overview of the proposed state estimation framework: inertial and leg tokens, positional embedding, attention encoder, GRU-MLP heads and IEKF"
+               width="100%" loading="lazy">
+          <p class="figure-caption">Inertial and leg-wise tokens feed an attention encoder; two prediction heads estimate velocity and uncertainty for the IEKF. Matching colors identify the same leg.</p>
+        </div>
+      </div>
+      <div class="columns is-centered">
+        <div class="column is-four-fifths">
+          <div class="content has-text-justified">
+            <div class="method-grid">
+              <div class="method-card">
+                <h3>Inertial&ndash;Leg tokens</h3>
+                <p>Separate tokens for inertial measurements and each leg preserve the robot&rsquo;s structure.</p>
+              </div>
+              <div class="method-card">
+                <h3>Contact-aware attention</h3>
+                <p>Reweights sensor inputs as contact conditions change, without an explicit contact estimator.</p>
+              </div>
+              <div class="method-card">
+                <h3>Velocity + uncertainty</h3>
+                <p>Predicts body-frame velocity and uncertainty, then calibrates uncertainty for IEKF fusion.</p>
+              </div>
+              <div class="method-card">
+                <h3>Sim-to-real generalization</h3>
+                <p>Trained only on simulated trot; tested on real, unseen terrain and gaits without fine-tuning.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- End method -->
+
+  <!-- Attention across gaits: the main result -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">The Attention Follows the Contact Pattern</h2>
+      <div class="columns is-centered">
+        <div class="column is-four-fifths">
+          <p class="section-lead has-text-centered">
+            Each heatmap shows the attention weight assigned to the four leg tokens (RR, RL, FR, FL) while the robot
+            walks, summed over the history axis. The network was trained on <b>trot only</b>, yet in every gait the
+            weights rise for the legs that are currently in contact &mdash; and the rhythm of the heatmap changes with
+            the gait, not with the training distribution.
+          </p>
+        </div>
+      </div>
+
+      <div class="video-grid">
+        <figure class="video-card">
+          <div class="video-frame">
+            <video class="js-inview-video js-gait-sync" poster="static/images/posters/attn_trot.jpg"
+                   muted loop playsinline preload="none"
+                   aria-label="Trot gait with the attention weight heatmap of the four leg tokens">
+              <source src="static/videos/attn_trot.mp4?v=gait-trim-191" type="video/mp4">
+            </video>
+          </div>
+          <figcaption>
+            <span class="gait-name">Trot <span class="gait-tag is-train">training gait</span></span>
+            The diagonal pairs RR&ndash;FL and RL&ndash;FR touch down together, and the attention weights of each
+            diagonal pair increase together in the same rhythm.
+          </figcaption>
+        </figure>
+
+        <figure class="video-card">
+          <div class="video-frame">
+            <video class="js-inview-video js-gait-sync" poster="static/images/posters/attn_bound.jpg"
+                   muted loop playsinline preload="none"
+                   aria-label="Bound gait with the attention weight heatmap of the four leg tokens">
+              <source src="static/videos/attn_bound.mp4?v=gait-trim-191" type="video/mp4">
+            </video>
+          </div>
+          <figcaption>
+            <span class="gait-name">Bound <span class="gait-tag">unseen</span></span>
+            The hind pair (RR&ndash;RL) and the front pair (FR&ndash;FL) alternate. The attention regroups accordingly,
+            even though this contact pattern never appears during training.
+          </figcaption>
+        </figure>
+
+        <figure class="video-card">
+          <div class="video-frame">
+            <video class="js-inview-video js-gait-sync" poster="static/images/posters/attn_pace.jpg"
+                   muted loop playsinline preload="none"
+                   aria-label="Pace gait with the attention weight heatmap of the four leg tokens">
+              <source src="static/videos/attn_pace.mp4?v=gait-trim-191" type="video/mp4">
+            </video>
+          </div>
+          <figcaption>
+            <span class="gait-name">Pace <span class="gait-tag">unseen</span></span>
+            The lateral pairs on each side swing together. The weight of the contacting leg tokens again rises with the
+            contact phase.
+          </figcaption>
+        </figure>
+
+        <figure class="video-card">
+          <div class="video-frame">
+            <video class="js-inview-video js-gait-sync" poster="static/images/posters/attn_pronk.jpg"
+                   muted loop playsinline preload="none"
+                   aria-label="Pronk gait with the attention weight heatmap of the four leg tokens">
+              <source src="static/videos/attn_pronk.mp4?v=gait-trim-191" type="video/mp4">
+            </video>
+          </div>
+          <figcaption>
+            <span class="gait-name">Pronk <span class="gait-tag">unseen</span></span>
+            All four feet make and break contact nearly simultaneously, and all four leg tokens brighten and fade
+            together &mdash; with a flight phase in between, analysed below.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <!-- End attention across gaits -->
+
+  <!-- Flight phase -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">When the Contact Disappears</h2>
+      <div class="columns is-centered">
+        <div class="column is-four-fifths">
+          <p class="section-lead has-text-centered">
+            In pronk, all four feet leave the ground at the same time. During that flight phase no stationary contact
+            constraint exists, and leg kinematics can no longer pin down the body velocity.
+          </p>
+        </div>
+      </div>
+
+      <div class="columns is-centered">
+        <div class="column is-four-fifths">
+          <div class="video-frame">
+            <video class="js-inview-video" poster="static/images/posters/flight_phase.jpg"
+                   muted loop playsinline preload="none"
+                   aria-label="Pronk gait next to its contact schedule, highlighting the intervals with no foot contact">
+              <source src="static/videos/flight_phase.mp4" type="video/mp4">
+            </video>
+          </div>
+          <p class="figure-caption">Pronk contact schedule: all four feet are airborne between stance intervals.</p>
+        </div>
+      </div>
+
+      <div class="columns is-centered">
+        <div class="column is-four-fifths">
+          <div class="video-frame">
+            <video class="js-inview-video" poster="static/images/posters/flight_analysis.jpg"
+                   muted loop playsinline preload="none"
+                   aria-label="Foot velocity, inertial token attention and predicted velocity uncertainty during pronk">
+              <source src="static/videos/flight_analysis.mp4" type="video/mp4">
+            </video>
+          </div>
+          <p class="figure-caption">During flight, attention shifts toward inertial tokens, especially the accelerometer, and predicted velocity uncertainty increases.</p>
+        </div>
+      </div>
+      <div class="columns is-centered mt-4">
+        <div class="column is-four-fifths">
+          <details class="more-results">
+            <summary>Quantitative attention and contact analysis</summary>
+          <figure class="mb-5">
+            <a href="static/images/attention_contact_quantification.png" target="_blank" rel="noopener" aria-label="Open plot at full size">
+              <img src="static/images/attention_contact_quantification.png" width="1378" height="284" style="width:100%;height:auto" loading="lazy"
+                   alt="Accelerometer attention during contact versus flight, inertial and leg attention around flight onset, and predicted velocity uncertainty around flight onset">
+            </a>
+            <figcaption class="figure-caption"><b>Attention and uncertainty at loss of contact.</b> Left: accelerometer-token attention during contact (grey) and flight (red). Middle: inertial attention rises while leg-token attention falls, averaged over 518 flight onsets in pronk (t = 0 marks loss of contact). Right: predicted velocity uncertainty increases over the same onsets.</figcaption>
+          </figure>
+          <p class="table-note"><b>Quantitative contact alignment.</b> Leg-token attention distinguishes
+            GRF-based contact labels with mean AUROC <b>0.926 across terrains</b> and <b>0.853 across gaits</b>,
+            with equal weighting within each dataset. In pronk, accelerometer-token attention distinguishes
+            flight from contact with AUROC <b>0.974</b>. Flight labels exclude intervals shorter than 50 ms.
+            AUROC measures discrimination (0.5: chance; 1.0: perfect). These results measure association with
+            GRF-based labels, not ground-truth contact or causality; no contact detector is used by the estimator.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- End flight phase -->
+
+  <!-- Comparison with baselines -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Comparison with Baselines</h2>
+      <div class="columns is-centered">
+        <div class="column is-four-fifths">
+          <p class="section-lead has-text-centered">
+            Experiments use a Unitree Go1 with proprioception at 500 Hz and Vicon ground truth.
+            The lower half of each clip replays the estimated trajectories in simulation; vertical positions are aligned for visualization.<br>
+            <span class="legend"><span class="swatch swatch-gray"></span>Ground truth</span>
+            <span class="legend"><span class="swatch swatch-red"></span>Proposed</span>
+            <span class="legend"><span class="swatch swatch-blue"></span>NMN</span>
+            <span class="legend"><span class="swatch swatch-orange"></span>w/o IL token</span>
+            <span class="legend"><span class="swatch swatch-green"></span>contact-aided IEKF</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="video-grid">
+        <figure class="video-card">
+          <div class="video-frame">
+            <video class="js-inview-video" poster="static/images/posters/cmp_trot.jpg"
+                   muted loop playsinline preload="none"
+                   aria-label="Trot: estimated trajectories of all methods against ground truth">
+              <source src="static/videos/cmp_trot.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption>
+            <span class="gait-name">Trot <span class="gait-tag is-train">training gait</span></span>
+            The learning-based methods show similar performance on trot.
+          </figcaption>
+        </figure>
+
+        <figure class="video-card">
+          <div class="video-frame">
+            <video class="js-inview-video" poster="static/images/posters/cmp_bound.jpg"
+                   muted loop playsinline preload="none"
+                   aria-label="Bound: estimated trajectories of all methods against ground truth">
+              <source src="static/videos/cmp_bound.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption>
+            <span class="gait-name">Bound <span class="gait-tag">unseen</span></span>
+            Performance is comparable to the model-based estimator on bound.
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="video-grid mt-5">
+        <figure class="video-card">
+          <div class="video-frame">
+            <video class="js-inview-video" poster="static/images/posters/cmp_pace.jpg"
+                   muted loop playsinline preload="none"
+                   aria-label="Pace: estimated trajectories of all methods against ground truth">
+              <source src="static/videos/cmp_pace.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption>
+            <span class="gait-name">Pace <span class="gait-tag">unseen</span></span>
+          </figcaption>
+        </figure>
+
+        <figure class="video-card">
+          <div class="video-frame">
+            <video class="js-inview-video" poster="static/images/posters/cmp_pronk.jpg"
+                   muted loop playsinline preload="none"
+                   aria-label="Pronk: estimated trajectories of all methods against ground truth">
+              <source src="static/videos/cmp_pronk.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption>
+            <span class="gait-name">Pronk <span class="gait-tag">unseen</span></span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="columns is-centered debris-comparison">
+        <div class="column is-four-fifths">
+          <div class="video-frame">
+            <video class="js-inview-video" poster="static/images/posters/cmp_debris.jpg"
+                   muted loop playsinline preload="none"
+                   aria-label="Debris terrain: estimated trajectories of all methods against ground truth">
+              <source src="static/videos/cmp_debris.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="figure-caption">
+            <span class="gait-name">Debris Terrain <span class="gait-tag">unseen</span></span>
+            Not modeled in the training simulation. Movable pebbles and unsecured wooden planks create irregular contacts.
+          </div>
+        </div>
+      </div>
+
+      <div class="columns is-centered">
+        <div class="column is-four-fifths">
+
+
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- End comparison -->
+
+  <!-- Quantitative results -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Quantitative Results</h2>
+
+      <div class="columns is-centered">
+        <div class="column is-four-fifths">
+          <h3 class="title is-5 has-text-centered">Body-frame linear velocity estimation error [m/s] across gait patterns</h3>
+          <div class="table-scroll">
+            <table class="results-table">
+              <thead>
+                <tr>
+                  <th>Gait</th>
+                  <th>Proposed</th>
+                  <th>w/o IL token</th>
+                  <th>w/o Attn</th>
+                  <th>NMN</th>
+                  <th>IEKF</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Trot</td><td class="best">0.1052 (0.046)</td><td>0.1135 (0.050)</td><td>0.1173 (0.050)</td><td>0.1353 (0.061)</td><td>0.1399 (0.065)</td></tr>
+                <tr><td>Bound<sup>&dagger;</sup></td><td>0.3181 (0.154)</td><td>0.3485 (0.170)</td><td class="best">0.3120 (0.148)</td><td>0.4013 (0.215)</td><td>0.3401 (0.156)</td></tr>
+                <tr><td>Pace<sup>&dagger;</sup></td><td class="best">0.3181 (0.016)</td><td>0.5339 (0.042)</td><td>0.3695 (0.019)</td><td>0.6766 (0.075)</td><td>0.4245 (0.042)</td></tr>
+                <tr><td>Pronk<sup>&dagger;</sup></td><td class="best">0.3629 (0.017)</td><td>0.4339 (0.027)</td><td>0.3691 (0.019)</td><td>0.5656 (0.070)</td><td>0.4217 (0.071)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">
+            Each entry reports &mu; (&sigma;). <sup>&dagger;</sup> denotes a gait pattern not included during training.
+            The learning-based methods are trained on trot data only. The w/o Attn variant replaces the attention
+            module with an MLP while retaining IL tokenization. It achieves slightly lower error on bound;
+            the proposed attention model has lower errors on the other three gaits.
+          </p>
+
+          <details class="more-results quantitative-disclosure" id="masking">
+            <summary>Does the IL-token advantage depend on masking during training?</summary>
+            <p class="table-note">Token masking hides input tokens during training. To test whether this augmentation
+              explains the IL-token advantage, we train both architectures without it. IL tokenization still yields
+              lower velocity error across all four gaits.</p>
+<div class="table-scroll">
+          <table class="results-table">
+            <thead><tr><th>No token masking</th><th>Trot</th><th>Bound</th><th>Pace</th><th>Pronk</th></tr></thead>
+            <tbody>
+              <tr><td>Proposed</td><td>0.1066 (0.047)</td><td>0.2912 (0.134)</td><td>0.3100 (0.016)</td><td>0.3843 (0.020)</td></tr>
+              <tr><td>w/o IL token</td><td>0.1218 (0.048)</td><td>0.3336 (0.162)</td><td>0.4764 (0.032)</td><td>0.4178 (0.026)</td></tr>
+            </tbody>
+          </table>
+        </div>
+            <p class="table-note">Velocity error [m/s], &mu; (&sigma;). Both architectures are trained without token
+              masking, with all other training settings unchanged.</p>
+          </details>
+
+          <details class="more-results quantitative-disclosure">
+            <summary>Full state estimation results (ATE / RE, mean over four terrains)</summary>
+            <div class="table-scroll">
+              <table class="results-table">
+                <thead>
+                  <tr>
+                    <th>Metric</th>
+                    <th>IEKF</th>
+                    <th>IEKF w/ SR</th>
+                    <th>NMN</th>
+                    <th>Proposed (w/o IL token)</th>
+                    <th>Proposed</th>
+                  </tr>
+                </thead>
+                <tbody>
+<tr><td>ATE<sub>vel</sub> [m/s]</td><td>0.1666 <span class="delta">+26.8%</span></td><td>0.1519 <span class="delta">+15.6%</span></td><td>0.1384 <span class="delta">+5.3%</span></td><td>0.1415 <span class="delta">+7.7%</span></td><td class="best">0.1314</td></tr>
+<tr><td>ATE<sub>rot</sub> [rad]</td><td>0.1344 <span class="delta">+66.2%</span></td><td>0.0986 <span class="delta">+22.0%</span></td><td>0.0810 <span class="delta">+0.2%</span></td><td class="best">0.0808</td><td>0.0816 <span class="delta">+0.9%</span></td></tr>
+<tr><td>RE<sub>pos</sub> [m]</td><td>0.2722 <span class="delta">+66.1%</span></td><td>0.2847 <span class="delta">+73.7%</span></td><td>0.2307 <span class="delta">+40.8%</span></td><td>0.2836 <span class="delta">+73.1%</span></td><td class="best">0.1639</td></tr>
+<tr><td>RE<sub>vel</sub> [m/s]</td><td>0.2477 <span class="delta">+29.0%</span></td><td>0.2207 <span class="delta">+15.0%</span></td><td>0.1932 <span class="delta">+0.6%</span></td><td>0.1971 <span class="delta">+2.7%</span></td><td class="best">0.1920</td></tr>
+<tr><td>RE<sub>rot</sub> [rad]</td><td>0.0344 <span class="delta">+35.4%</span></td><td>0.0281 <span class="delta">+10.6%</span></td><td class="best">0.0254</td><td>0.0254 <span class="delta">+0.1%</span></td><td>0.0255 <span class="delta">+0.3%</span></td></tr>
+</tbody>
+              </table>
+            </div>
+            <p class="table-note">
+              Absolute trajectory error (ATE) and relative error (RE, computed over 5-second sub-trajectories), averaged
+              over the rubber, slippery, debris and circular scenarios. The percentage indicates the relative increase in
+              the mean error with respect to the lowest error in each row. Removing IL tokenization while keeping the same
+              backbone increases the mean RE<sub>pos</sub> by 73.1%, and by 114.2% on the debris terrain. Full per-terrain
+              numbers are in Table IV of the revised manuscript. NMN uses its contact-aided configuration here;
+              the proposed and w/o IL token results use calibrated uncertainty.
+            </p>
+          <h3 class="title is-6 mt-5">Experimental surfaces</h3>
+          <div class="env-grid">
+            <figure class="env-card">
+              <img src="static/images/env_rubber.jpg" alt="Rubber surface used as the nominal terrain" loading="lazy">
+              <figcaption>
+                <span class="env-name">Rubber surface</span>
+                <span class="env-detail">Plain rubber tiles, the nominal condition.</span>
+              </figcaption>
+            </figure>
+            <figure class="env-card">
+              <img src="static/images/env_slippery.jpg" alt="Slippery surface: an acetal plate covered with boric acid powder" loading="lazy">
+              <figcaption>
+                <span class="env-name">Slippery surface</span>
+                <span class="env-detail">Boric acid powder on an acetal plate.</span>
+              </figcaption>
+            </figure>
+            <figure class="env-card">
+              <img src="static/images/env_debris.jpg" alt="Debris terrain with pebbles and unsecured wooden planks" loading="lazy">
+              <figcaption>
+                <span class="env-name">Debris terrain</span>
+                <span class="env-detail">Pebbles and unsecured planks, not modelled in simulation.</span>
+              </figcaption>
+            </figure>
+            <figure class="env-card">
+              <img src="static/images/env_circular.svg" width="610" height="264" alt="Circular path crossing rubber and slippery surfaces" loading="lazy">
+              <figcaption>
+                <span class="env-name">Circular scenario</span>
+                <span class="env-detail">A circular path with half on rubber and half on the slippery surface.</span>
+              </figcaption>
+            </figure>
+          </div>
+          </details>
+      <details class="more-results quantitative-disclosure">
+        <summary>Training on all gaits: better accuracy, a narrower advantage</summary>
+        <div class="table-scroll">
+          <table class="results-table">
+            <thead><tr><th>Training data</th><th>Proposed</th><th>w/o IL token</th><th>NMN</th></tr></thead>
+            <tbody>
+              <tr><td>Trot only</td><td class="best">0.2761</td><td>0.3575</td><td>0.4447</td></tr>
+              <tr><td>All four gaits</td><td>0.2468</td><td>0.2429</td><td class="best">0.2354</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Mean body-frame velocity error [m/s], with equal weighting of trot, bound, pace,
+          and pronk. All methods improve with broader training. When all evaluation gaits are included in training,
+          both learning-based baselines have lower mean error than the proposed method. The main advantage is
+          generalization to contact patterns absent from training.</p>
+      </details>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- End quantitative results -->
+
+  <section class="section" id="uncertainty">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Uncertainty</h2>
+      <div class="columns is-centered">
+        <div class="column is-four-fifths">
+          <figure class="mb-5">
+            <a href="static/images/uncertainty_scatter.svg" target="_blank" rel="noopener" aria-label="Open plot at full size">
+              <img src="static/images/uncertainty_scatter.png?v=original-fig" width="3600" height="930" style="width:100%;height:auto" loading="lazy"
+                   alt="Velocity prediction error on the horizontal axis and calibrated standard deviation on the vertical axis for X, Y and Z, with red dashed three-sigma boundaries">
+            </a>
+            <figcaption class="figure-caption"><b>Velocity error and calibrated uncertainty.</b> Each panel shows prediction error against calibrated standard deviation for one velocity axis (X, Y, Z). The red dashed lines indicate the 3&sigma; boundaries. Calibration is assessed using the ANEES and coverage statistics below.</figcaption>
+          </figure>
+<p class="section-lead">A single calibration scale reduces overconfidence on the real robot:
+          normalized ANEES decreases from <b>5.08 to 1.17</b> (target: 1), without changing network weights.</p>
+        <p class="table-note">The standard-deviation scale is estimated from rubber-terrain data and applied
+          across terrains. On the remaining terrains, calibrated 3&sigma; coverage is 99.69%, 98.88%,
+          and 98.31% for the x, y, and z axes.</p>
+        <div class="table-scroll">
+          <table class="results-table">
+            <thead><tr><th>Method</th><th>ATE<sub>vel</sub> [m/s]</th><th>RE<sub>pos</sub> [m]</th><th>RE<sub>vel</sub> [m/s]</th></tr></thead>
+            <tbody>
+              <tr><td>Proposed (w/o learned uncertainty)</td><td>0.1342</td><td>0.1678</td><td>0.1977</td></tr>
+              <tr><td>Proposed (with calibrated learned uncertainty)</td><td>0.1314</td><td>0.1639</td><td>0.1920</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
 
 
-<!--BibTex citation -->
+
+  <!-- BibTeX citation -->
   <section class="section" id="BibTeX">
     <div class="container is-max-desktop content">
       <div class="bibtex-header">
@@ -480,41 +730,32 @@
           <span class="copy-text">Copy</span>
         </button>
       </div>
-      <pre id="bibtex-code"><code>@article{YourPaperKey2024,
-  title={Your Paper Title Here},
-  author={First Author and Second Author and Third Author},
-  journal={Conference/Journal Name},
-  year={2024},
-  url={https://your-domain.com/your-project-page}
+      <pre id="bibtex-code"><code>@article{seo2026gait,
+  title   = {GAIT: Legged Robot Proprioceptive State Estimation with Attention over Inertial-Leg Tokens},
+  author  = {Seo, Young-Rang and Kim, Hajun and Kim, Sangmin and Kang, Dongyun and Park, Hae-Won},
+  journal = {arXiv preprint arXiv:2606.14160},
+  year    = {2026}
 }</code></pre>
     </div>
-</section>
-<!--End BibTex citation -->
-
+  </section>
+  <!-- End BibTeX citation -->
+  </main>
 
   <footer class="footer">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-8">
-        <div class="content">
-
-          <p>
-            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
-            You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license"  href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
-            Commons Attribution-ShareAlike 4.0 International License</a>.
-          </p>
-
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p>
+              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank" rel="noopener">Nerfies</a> project page.
+              You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+              Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-</footer>
+  </footer>
 
-<!-- Statcounter tracking code -->
-  
-<!-- You can add a tracker to track page visits by creating an account at statcounter.com -->
-
-    <!-- End of Statcounter Code -->
-
-  </body>
-  </html>
+</body>
+</html>

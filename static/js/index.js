@@ -1,142 +1,138 @@
-window.HELP_IMPROVE_VIDEOJS = false;
-
-// More Works Dropdown Functionality
-function toggleMoreWorks() {
-    const dropdown = document.getElementById('moreWorksDropdown');
-    const button = document.querySelector('.more-works-btn');
-    
-    if (dropdown.classList.contains('show')) {
-        dropdown.classList.remove('show');
-        button.classList.remove('active');
-    } else {
-        dropdown.classList.add('show');
-        button.classList.add('active');
-    }
-}
-
-// Close dropdown when clicking outside
-document.addEventListener('click', function(event) {
-    const container = document.querySelector('.more-works-container');
-    const dropdown = document.getElementById('moreWorksDropdown');
-    const button = document.querySelector('.more-works-btn');
-    
-    if (container && !container.contains(event.target)) {
-        dropdown.classList.remove('show');
-        button.classList.remove('active');
-    }
-});
-
-// Close dropdown on escape key
-document.addEventListener('keydown', function(event) {
-    if (event.key === 'Escape') {
-        const dropdown = document.getElementById('moreWorksDropdown');
-        const button = document.querySelector('.more-works-btn');
-        dropdown.classList.remove('show');
-        button.classList.remove('active');
-    }
-});
-
 // Copy BibTeX to clipboard
 function copyBibTeX() {
     const bibtexElement = document.getElementById('bibtex-code');
     const button = document.querySelector('.copy-bibtex-btn');
+    if (!bibtexElement || !button) return;
     const copyText = button.querySelector('.copy-text');
-    
-    if (bibtexElement) {
-        navigator.clipboard.writeText(bibtexElement.textContent).then(function() {
-            // Success feedback
-            button.classList.add('copied');
-            copyText.textContent = 'Cop';
-            
-            setTimeout(function() {
-                button.classList.remove('copied');
-                copyText.textContent = 'Copy';
-            }, 2000);
-        }).catch(function(err) {
-            console.error('Failed to copy: ', err);
-            // Fallback for older browsers
-            const textArea = document.createElement('textarea');
-            textArea.value = bibtexElement.textContent;
-            document.body.appendChild(textArea);
-            textArea.select();
-            document.execCommand('copy');
-            document.body.removeChild(textArea);
-            
-            button.classList.add('copied');
-            copyText.textContent = 'Cop';
-            setTimeout(function() {
-                button.classList.remove('copied');
-                copyText.textContent = 'Copy';
-            }, 2000);
-        });
-    }
+
+    const done = function () {
+        button.classList.add('copied');
+        copyText.textContent = 'Copied';
+        setTimeout(function () {
+            button.classList.remove('copied');
+            copyText.textContent = 'Copy';
+        }, 2000);
+    };
+
+    navigator.clipboard.writeText(bibtexElement.textContent).then(done).catch(function (err) {
+        console.error('Failed to copy: ', err);
+        // Fallback for older browsers
+        const textArea = document.createElement('textarea');
+        textArea.value = bibtexElement.textContent;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        done();
+    });
 }
 
 // Scroll to top functionality
 function scrollToTop() {
-    window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 // Show/hide scroll to top button
-window.addEventListener('scroll', function() {
+window.addEventListener('scroll', function () {
     const scrollButton = document.querySelector('.scroll-to-top');
-    if (window.pageYOffset > 300) {
-        scrollButton.classList.add('visible');
-    } else {
-        scrollButton.classList.remove('visible');
-    }
+    if (!scrollButton) return;
+    scrollButton.classList.toggle('visible', window.pageYOffset > 300);
 });
 
-// Video carousel autoplay when in view
-function setupVideoCarouselAutoplay() {
-    const carouselVideos = document.querySelectorAll('.results-carousel video');
-    
-    if (carouselVideos.length === 0) return;
-    
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
+// Play the looping clips only while they are on screen, so the page stays light
+function setupInViewVideos() {
+    const videos = document.querySelectorAll('video.js-inview-video:not(.js-gait-sync)');
+    if (videos.length === 0) return;
+
+    if (!('IntersectionObserver' in window)) {
+        videos.forEach(function (video) {
+            video.setAttribute('autoplay', '');
+            video.play().catch(function () {});
+        });
+        return;
+    }
+
+    const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
             const video = entry.target;
             if (entry.isIntersecting) {
-                // Video is in view, play it
-                video.play().catch(e => {
-                    // Autoplay failed, probably due to browser policy
+                video.play().catch(function (e) {
+                    // Autoplay can be blocked by browser policy; the poster stays visible
                     console.log('Autoplay prevented:', e);
                 });
             } else {
-                // Video is out of view, pause it
                 video.pause();
             }
         });
-    }, {
-        threshold: 0.5 // Trigger when 50% of the video is visible
-    });
-    
-    carouselVideos.forEach(video => {
+    }, { threshold: 0.25 });
+
+    videos.forEach(function (video) {
         observer.observe(video);
     });
 }
 
-$(document).ready(function() {
-    // Check for click events on the navbar burger icon
+document.addEventListener('DOMContentLoaded', setupInViewVideos);
 
-    var options = {
-		slidesToScroll: 1,
-		slidesToShow: 1,
-		loop: true,
-		infinite: true,
-		autoplay: true,
-		autoplaySpeed: 5000,
+// Treat the four gait clips as one playback group.
+function setupGaitVideos() {
+    const videos = Array.from(document.querySelectorAll('video.js-gait-sync'));
+    if (!videos.length) return;
+    const grid = videos[0].closest('.video-grid');
+    let visible = false;
+    let ready = false;
+    let loading = null;
+    let epoch = null;
+    let frame = null;
+    const duration = 6.373033;
+
+    videos.forEach(video => { video.loop = false; });
+    function stop() {
+        cancelAnimationFrame(frame);
+        frame = null;
+        epoch = null;
+        videos.forEach(video => video.pause());
     }
-
-	// Initialize all div with carousel class
-    var carousels = bulmaCarousel.attach('.carousel', options);
-	
-    bulmaSlider.attach();
-    
-    // Setup video autoplay for carousel
-    setupVideoCarouselAutoplay();
-
-})
+    function tick(now) {
+        if (!visible || !ready || document.hidden) { stop(); return; }
+        // Freeze the shared clock while any clip is buffering.
+        if (videos.some(video => video.readyState < 3)) {
+            videos.forEach(video => video.pause());
+            epoch = null;
+            frame = requestAnimationFrame(tick);
+            return;
+        }
+        if (epoch === null) epoch = now - videos[0].currentTime * 1000;
+        const target = ((now - epoch) / 1000) % duration;
+        videos.forEach(video => {
+            if (Math.abs(video.currentTime - target) > 0.08) video.currentTime = target;
+            if (video.paused) video.play().catch(() => {});
+        });
+        frame = requestAnimationFrame(tick);
+    }
+    async function start() {
+        if (!loading) {
+            loading = Promise.all(videos.map(video => new Promise(resolve => {
+                if (video.readyState >= 3) { resolve(); return; }
+                video.addEventListener('canplay', resolve, { once: true });
+                video.preload = 'auto';
+                video.load();
+            })));
+        }
+        await loading;
+        ready = true;
+        if (!visible || document.hidden || frame !== null) return;
+        videos.forEach(video => { video.currentTime = 0; });
+        epoch = null;
+        frame = requestAnimationFrame(tick);
+    }
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(entries => {
+            visible = entries[0].isIntersecting;
+            if (visible) start(); else stop();
+        }, { threshold: 0.05 }).observe(grid);
+    } else { visible = true; start(); }
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stop(); else if (visible) start();
+    });
+}
+document.addEventListener('DOMContentLoaded', setupGaitVideos);

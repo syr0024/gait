@@ -78,7 +78,8 @@ body {
     transform: translateY(-2px);
 }
 
-.link-block a {
+.link-block a,
+.link-block .button {
     margin: 8px 4px;
 }
 
@@ -326,7 +327,7 @@ body {
   transform: translateX(-50%);
   width: 60px;
   height: 3px;
-  background: var(--gradient-accent);
+  background: var(--primary-color);
   border-radius: 2px;
 }
 
@@ -751,3 +752,474 @@ a:focus {
 
 
 
+
+/* ==========================================================================
+   Project-page additions: highlight cards and result tables
+   ========================================================================== */
+
+.highlight-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.highlight-card {
+  background: var(--background-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.highlight-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.highlight-value {
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+}
+
+.highlight-label {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 0.75rem;
+}
+
+.results-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.results-table th,
+.results-table td {
+  padding: 0.6rem 0.9rem;
+  text-align: center;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.results-table thead th {
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-bottom: 2px solid var(--text-primary);
+  white-space: normal;
+}
+
+.results-table tbody tr:last-child td {
+  border-bottom: 2px solid var(--text-primary);
+}
+
+.results-table tbody td:first-child,
+.results-table thead th:first-child {
+  text-align: left;
+  font-weight: 600;
+}
+
+.results-table td.best {
+  font-weight: 700;
+  color: var(--primary-color);
+  background: rgba(37, 99, 235, 0.06);
+}
+
+.results-table .delta {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-light);
+  font-weight: 400;
+}
+
+.table-note {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin-top: 0.85rem;
+}
+
+@media screen and (max-width: 768px) {
+  .results-table {
+    font-size: 0.85rem;
+  }
+
+  .results-table th,
+  .results-table td {
+    padding: 0.5rem 0.6rem;
+  }
+
+  .highlight-value {
+    font-size: 1.6rem;
+  }
+}
+
+/* ==========================================================================
+   Video-first project page: frames, gait grid, legend, collapsible tables
+   ========================================================================== */
+
+.video-frame {
+  position: relative;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  background: #000;
+  box-shadow: var(--shadow-md);
+  line-height: 0;
+}
+
+.video-frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 1.75rem;
+  margin-top: 2rem;
+}
+
+.video-card {
+  margin: 0;
+}
+
+.figure-caption,
+.video-card figcaption {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.figure-caption {
+  max-width: 76ch;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+}
+
+figure img {
+  display: block;
+}
+
+.video-frame + .figure-caption {
+  margin-bottom: 1.5rem;
+}
+
+.gait-name {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.3rem;
+}
+
+.gait-tag {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 0.45rem;
+  padding: 0.12rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.gait-tag.is-train {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.section-lead {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.35rem 0.55rem 0 0;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.swatch {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 3px;
+  display: inline-block;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.swatch-gray   { background: #9ca3af; }
+.swatch-red    { background: #ef4444; }
+.swatch-blue   { background: #3b82f6; }
+.swatch-orange { background: #f59e0b; }
+.swatch-green  { background: #22c55e; }
+
+.button.is-disabled,
+.button.is-disabled:hover {
+  opacity: 0.55;
+  cursor: default;
+  pointer-events: none;
+  box-shadow: none;
+  transform: none;
+}
+
+.more-results {
+  margin-top: 1.75rem;
+  border-top: 1px solid var(--border-color);
+  padding-top: 1rem;
+}
+
+.more-results > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--primary-color);
+  list-style: none;
+  padding: 0.35rem 0;
+}
+
+.more-results > summary::-webkit-details-marker {
+  display: none;
+}
+
+.more-results > summary::before {
+  content: "\25B8";
+  display: inline-block;
+  margin-right: 0.5rem;
+  transition: transform 0.2s ease;
+}
+
+.more-results[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.more-results > summary:hover {
+  color: var(--primary-hover);
+}
+
+.more-results .table-scroll {
+  margin-top: 1.25rem;
+}
+
+@media screen and (max-width: 768px) {
+  .video-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+/* Experimental environments: four scenarios with their own labels */
+.env-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.1rem;
+  margin-bottom: 1.5rem;
+}
+
+.env-card {
+  margin: 0;
+}
+
+.env-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+}
+
+.env-card figcaption {
+  margin-top: 0.6rem;
+  text-align: center;
+}
+
+.env-name {
+  display: block;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+.env-detail {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text-light);
+}
+
+@media screen and (max-width: 640px) {
+  .env-grid {
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+  }
+}
+
+/* Consistent reading hierarchy for research content. */
+main .content.has-text-justified {
+  font-size: 1rem;
+  line-height: 1.8;
+  text-align: left !important;
+}
+
+.section-lead {
+  margin-bottom: 1.25rem;
+}
+
+.more-results > summary {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.more-results[open] > summary {
+  margin-bottom: 1.25rem;
+}
+
+.more-results > summary:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 5px;
+}
+
+.more-results .section-lead {
+  font-size: 1rem;
+}
+
+.env-detail {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+  .figure-caption,
+  .video-card figcaption {
+    font-size: 0.875rem;
+  }
+}
+
+/* Equal spacing between the three quantitative-result disclosures. */
+.quantitative-disclosure + .quantitative-disclosure {
+  border-top: 0;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/* Project name and descriptive paper title form two clear levels. */
+.publication-acronym {
+  display: block;
+  font-size: clamp(3.5rem, 7vw, 5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  margin-bottom: 1rem;
+}
+
+.publication-subtitle {
+  display: block;
+  max-width: 880px;
+  margin: 0 auto;
+  font-size: clamp(1.25rem, 2.5vw, 1.875rem);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+@media (max-width: 600px) {
+  .title-break { display: none; }
+  .publication-acronym { margin-bottom: 0.75rem; }
+}
+
+/* Compact method overview. */
+.method-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.method-card {
+  padding: 1.25rem;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--background-secondary);
+}
+.content .method-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.content .method-card p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+@media (max-width: 600px) {
+  .method-grid { grid-template-columns: 1fr; }
+}
+
+
+/* Presentation-inspired opening: navy title, institutional marks, gait strip. */
+.gait-cover {
+  background: linear-gradient(180deg, #102a40 0%, #435c70 30%, #b6c6d0 69%, #ffffff 100%);
+}
+.gait-cover .hero-body { padding: 4.5rem 1.5rem 3rem; }
+.gait-cover .publication-title { color: #fff !important; margin-bottom: 2.5rem !important; }
+.gait-cover .publication-acronym { font-size: clamp(4rem, 7vw, 6rem); letter-spacing: -.04em; }
+.gait-cover .publication-subtitle { color: #e1e8ee; font-size: clamp(1.2rem, 2.25vw, 1.85rem); font-weight: 600; max-width: 1000px; }
+.gait-cover .publication-subtitle strong { color: #fff; font-weight: 800; }
+.gait-cover .publication-authors { color: #132c40; margin-bottom: .8rem; }
+.gait-cover .publication-authors a { color: #10263a !important; }
+.gait-cover .publication-authors a:hover { color: #004b86 !important; }
+.gait-cover .publication-authors + .publication-authors { font-size: 1rem !important; line-height: 1.7; }
+.cover-logos { display: flex; align-items: center; justify-content: center; gap: 2rem; margin: 2rem auto 1rem; }
+.cover-logos img { object-fit: contain; mix-blend-mode: multiply; height: auto; }
+.cover-logo-kaist { width: 190px; }
+.cover-logo-department { width: 100px; }
+.cover-logo-drcd { width: 180px; }
+.gait-cover .publication-links .button { background: #19364b; border-color: transparent; color: #fff; box-shadow: none; }
+.gait-cover .publication-links .button:hover { background: #284e69; }
+.gait-cover .publication-links .is-disabled { opacity: .6; }
+.cover-robot-strip { position: relative; height: 160px; overflow: hidden; margin-top: .5rem; pointer-events: none; }
+.cover-robot-strip img { position: absolute; width: max(1100px, 100%); max-width: none; left: 50%; top: 50%; transform: translate(-50%, -50%); opacity: .55; }
+@media (max-width: 600px) {
+  .gait-cover .hero-body { padding: 3rem 1.1rem 2rem; }
+  .gait-cover .publication-title { margin-bottom: 2rem !important; }
+  .gait-cover .publication-authors { font-size: 1rem !important; }
+  .cover-logos { gap: 1.1rem; margin-top: 1.5rem; }
+  .cover-logo-kaist { width: 120px; }
+  .cover-logo-department { width: 64px; }
+  .cover-logo-drcd { width: 112px; }
+  .cover-robot-strip { height: 125px; }
+  .cover-robot-strip img { width: 940px; }
+}
+
+/* Give the terrain example a quieter scale after the gait comparison. */
+.debris-comparison { margin-top: 3rem; }
+.debris-comparison > .column { width: 68%; }
+@media (max-width: 768px) {
+  .debris-comparison { margin-top: 2rem; }
+  .debris-comparison > .column { width: 100%; }
+}
