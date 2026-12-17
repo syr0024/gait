@@ -227,8 +227,8 @@
         <div class="column is-full">
           <div class="highlight-grid">
             <div class="highlight-card">
-              <div class="highlight-value">Trot only</div>
-              <div class="highlight-label">trained in simulation, evaluated on bound, pace and pronk without fine-tuning</div>
+              <div class="highlight-value">3 unseen gaits</div>
+              <div class="highlight-label">trained on simulated trot and tested on bound, pace and pronk without fine-tuning</div>
             </div>
             <div class="highlight-card">
               <div class="highlight-value">No contact estimator</div>
@@ -302,7 +302,7 @@
               </div>
               <div class="method-card">
                 <h3>Sim-to-real generalization</h3>
-                <p>Trained only on simulated trot; tested on real, unseen terrain and gaits without fine-tuning.</p>
+                <p>A model trained on simulated trot transfers to new gaits and terrain on the real Go1 without fine-tuning.</p>
               </div>
             </div>
           </div>
@@ -319,10 +319,9 @@
       <div class="columns is-centered">
         <div class="column is-four-fifths">
           <p class="section-lead has-text-centered">
-            Each heatmap shows the attention weight assigned to the four leg tokens (RR, RL, FR, FL) while the robot
-            walks, summed over the history axis. The network was trained on <b>trot only</b>, yet in every gait the
-            weights rise for the legs that are currently in contact &mdash; and the rhythm of the heatmap changes with
-            the gait, not with the training distribution.
+            Each heatmap shows the attention weight assigned to the four leg tokens (RR, RL, FR, FL) summed over the history axis.
+            Across all four gaits, the model trained on simulated trot assigns more attention to legs in contact
+            with the ground. The heatmap follows the contact rhythm of each gait.
           </p>
         </div>
       </div>
@@ -586,7 +585,7 @@
           </div>
           <p class="table-note">
             Each entry reports &mu; (&sigma;). <sup>&dagger;</sup> denotes a gait pattern not included during training.
-            The learning-based methods are trained on trot data only. The w/o Attn variant replaces the attention
+            For this comparison, all learning-based methods use the same training gait (trot). The w/o Attn variant replaces the attention
             module with an MLP while retaining IL tokenization. It achieves slightly lower error on bound;
             the proposed attention model has lower errors on the other three gaits.
           </p>
@@ -678,7 +677,7 @@
           <table class="results-table">
             <thead><tr><th>Training data</th><th>Proposed</th><th>w/o IL token</th><th>NMN</th></tr></thead>
             <tbody>
-              <tr><td>Trot only</td><td class="best">0.2761</td><td>0.3575</td><td>0.4447</td></tr>
+              <tr><td>Single gait (trot)</td><td class="best">0.2761</td><td>0.3575</td><td>0.4447</td></tr>
               <tr><td>All four gaits</td><td>0.2468</td><td>0.2429</td><td class="best">0.2354</td></tr>
             </tbody>
           </table>
@@ -739,10 +738,13 @@
         </button>
       </div>
       <pre id="bibtex-code"><code>@article{seo2026gait,
-  title   = {GAIT: Legged Robot Proprioceptive State Estimation with Attention over Inertial-Leg Tokens},
+  title   = {{GAIT}: Legged Robot Proprioceptive State Estimation With Attention Over Inertial--Leg Tokens},
   author  = {Seo, Young-Rang and Kim, Hajun and Kim, Sangmin and Kang, Dongyun and Park, Hae-Won},
-  journal = {arXiv preprint arXiv:2606.14160},
-  year    = {2026}
+  journal = {IEEE Robotics and Automation Letters},
+  year    = {2026},
+  note    = {Early Access},
+  doi     = {10.1109/LRA.2026.3761177},
+  url     = {https://ieeexplore.ieee.org/document/11829790}
 }</code></pre>
     </div>
   </section>
